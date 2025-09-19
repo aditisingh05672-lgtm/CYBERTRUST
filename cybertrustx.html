@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CyberTrustX</title>
+  <style>
+    body { 
+      margin: 0; 
+      font-family: Arial, sans-serif; 
+      background:#0A0F1E; 
+      color:white; 
+      text-align:center; 
+    }
+    h1, h2 { 
+      color:#4ade80; 
+      font-size: 2.5rem;
+      margin: 20px 0;
+    }
+    .btn { 
+      background:#4ade80; 
+      color:black; 
+      padding:15px 30px; 
+      font-size:1.2rem;
+      border:none; 
+      border-radius:12px; 
+      cursor:pointer; 
+    }
+    .btn:hover { background:#22c55e; }
+    .features { 
+      display:grid; 
+      grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); 
+      gap:30px; 
+      margin:50px; 
+    }
+    .card { 
+      background:#131B2E; 
+      border:2px solid #4ade80; 
+      padding:40px 20px; 
+      border-radius:20px; 
+      font-size:1.3rem;
+      line-height:1.6;
+    }
+    .tabs { margin:40px; }
+    .tab-btn { 
+      background:#1f2937; 
+      color:white; 
+      padding:12px 24px; 
+      margin:10px; 
+      border:1px solid #4ade80; 
+      border-radius:8px; 
+      cursor:pointer; 
+      font-size:1.1rem;
+    }
+    .tab-btn:hover { background:#4ade80; color:black; }
+    .tab-content { display:none; margin-top:30px; }
+    .active { display:block; }
+    footer {
+      margin: 50px 0;
+      color: #9ca3af;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <h1>🚀 CyberTrustX</h1>
+  <h2>Decentralized Identity + Cybersecurity Rewards</h2>
+
+  
+  <div class="features">
+    <div class="card">
+      <h3>🔐 Self-Sovereign Identity</h3>
+      <p>Your Aadhaar, University ID, Health Records → stored securely on blockchain wallet.</p>
+    </div>
+    <div class="card">
+      <h3>🎟️ Access Tokens</h3>
+      <p>Temporary blockchain tokens for logins (VPN, exams, healthcare). Auto-expire for privacy.</p>
+    </div>
+    <div class="card">
+      <h3>🏅 NFT Credentials</h3>
+      <p>Degrees, prescriptions, work IDs issued as tamper-proof NFTs.</p>
+    </div>
+    <div class="card">
+      <h3>💰 Cybersecurity Rewards</h3>
+      <p>Earn crypto tokens for training, reporting phishing, bug bounties, compliance.</p>
+    </div>
+  </div>
+
+  
+  <div class="tabs">
+    <button class="tab-btn" onclick="showTab('edu')">🎓 Education</button>
+    <button class="tab-btn" onclick="showTab('health')">🏥 Healthcare</button>
+    <button class="tab-btn" onclick="showTab('corp')">🏢 Corporate</button>
+    <button class="tab-btn" onclick="showTab('gov')">🏛️ Government</button>
+  </div>
+
+  <div id="edu" class="tab-content active">
+    <h2>🎓 Education</h2>
+    <p>Students earn tokens for cyber-awareness courses. Universities issue NFT degrees.</p>
+  </div>
+  <div id="health" class="tab-content">
+    <h2>🏥 Healthcare</h2>
+    <p>Medical prescriptions & reports as NFTs. Patients control their own records.</p>
+  </div>
+  <div id="corp" class="tab-content">
+    <h2>🏢 Corporate</h2>
+    <p>Employees earn rewards for safe practices. Passwordless login reduces phishing.</p>
+  </div>
+  <div id="gov" class="tab-content">
+    <h2>🏛️ Government & Citizens</h2>
+    <p>Secure logins for portals. Citizens get tokens for reporting fraud or verifying fake news.</p>
+  </div>
+
+  
+  <h2>📊 Rewards Dashboard</h2>
+  <p>Your Token Balance: <span id="balance">0</span> CTX</p>
+  
+  
+  <div style="margin-top: 20px;">
+    <button class="btn" onclick="earnTokens()">Complete Cyber Task ✅</button>
+    <button class="btn" onclick="window.location.href='project.html'">Continue to Check Your Currency 💳</button>
+  </div>
+
+  <footer>
+    <p>© 2025 CyberTrustX | Blockchain + Cybersecurity for India</p>
+  </footer>
+
+  <script>
+    
+    let balance = 0;
+    function earnTokens() {
+      balance += 10;
+      document.getElementById('balance').textContent = balance;
+      alert("🎉 You earned 10 CTX tokens!");
+    }
+
+    
+    function showTab(tabId) {
+      document.querySelectorAll('.tab-content').forEach(tab => tab.style.display='none');
+      document.getElementById(tabId).style.display='block';
+    }
+  </script>
+</body>
+</html>

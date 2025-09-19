@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CTX Rewards Dashboard</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: linear-gradient(135deg, #0b0f19, #111827);
+      color: white;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 40px;
+      gap: 40px;
+    }
+
+    
+    .section {
+      width: 90%;
+      max-width: 1000px;
+      display: flex;
+      justify-content: space-between;
+      gap: 30px;
+    }
+
+   
+    .card {
+      flex: 1;
+      background: rgba(20, 30, 50, 0.9);
+      border: 1px solid rgba(0, 255, 120, 0.3);
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: 0 0 25px rgba(0, 255, 120, 0.2);
+      transition: 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 0 40px rgba(0, 255, 120, 0.4);
+    }
+
+    
+    h1 {
+      font-size: 26px;
+      color: #00ff7b;
+      margin-bottom: 15px;
+      text-align: center;
+    }
+
+    p {
+      font-size: 14px;
+      color: #cccccc;
+      text-align: center;
+    }
+
+    
+    .balance {
+      font-size: 48px;
+      font-weight: bold;
+      color: #00ff7b;
+      text-shadow: 0 0 12px rgba(0, 255, 120, 0.7);
+      text-align: center;
+      margin: 25px 0 10px;
+    }
+
+    .timestamp {
+      font-size: 13px;
+      color: #aaa;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    
+    .btn {
+      background: #00ff7b;
+      color: #000;
+      border: none;
+      padding: 12px 20px;
+      font-size: 16px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+      width: 100%;
+      font-weight: bold;
+    }
+    .btn:hover {
+      background: #00cc66;
+    }
+
+    
+    .leaderboard ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .leaderboard li {
+      background: rgba(255, 255, 255, 0.05);
+      margin: 10px 0;
+      padding: 14px 18px;
+      border-radius: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 16px;
+      transition: 0.3s ease;
+    }
+
+    .leaderboard li:hover {
+      background: rgba(0, 255, 120, 0.15);
+      transform: scale(1.03);
+    }
+
+    .leaderboard li span {
+      font-weight: bold;
+      color: #00ff7b;
+    }
+  </style>
+</head>
+<body>
+  
+  <div class="section">
+    
+    <div class="card">
+      <h1>Rewards Dashboard</h1>
+      <p>Your live token balance (CTX):</p>
+      <div class="balance" id="balance">0 CTX</div>
+      <div class="timestamp" id="timestamp">Last updated: --:--:--</div>
+      <button class="btn">Redeem Rewards</button>
+    </div>
+
+    <!-- Leaderboard -->
+    <div class="card leaderboard">
+      <h1>Leaderboard</h1>
+      <ul id="leaderboard">
+        <li>1. Alice <span>120 CTX</span></li>
+        <li>2. Bob <span>95 CTX</span></li>
+        <li>3. Charlie <span>78 CTX</span></li>
+        <li>4. David <span>65 CTX</span></li>
+        <li>5. Emma <span>50 CTX</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <script>
+  let balance = 100;
+  let step = 0; 
+  function updateBalance() {
+    let oldBalance = balance;
+
+    
+    if (step < 2) {
+      balance += Math.floor(Math.random() * 6) + 1; 
+      step++;
+    } else {
+      balance = Math.max(0, balance - (Math.floor(Math.random() * 6) + 1)); 
+      step = 0; 
+    }
+
+    let balanceEl = document.getElementById("balance");
+    balanceEl.textContent = balance + " CTX";
+
+    
+    if (balance > oldBalance) {
+      balanceEl.style.color = "#00FF7F"; 
+    } else if (balance < oldBalance) {
+      balanceEl.style.color = "#FF4C4C"; 
+    } else {
+      balanceEl.style.color = "#FFFFFF"; 
+    }
+
+    document.getElementById("timestamp").textContent =
+      "Last updated: " + new Date().toLocaleTimeString();
+  }
+
+  setInterval(updateBalance, 2000);
+</script>
+
+
+</body>
+</html>
+

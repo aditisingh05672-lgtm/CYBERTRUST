@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CRYPTO</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #0d1117;
+      color: #f0f6fc;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      padding: 20px;
+      background: #0d1117;
+    }
+
+    header img {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      margin-right: 20px;
+    }
+
+    .url-section {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+    }
+
+    input[type="text"] {
+      flex: 1;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      outline: none;
+      font-size: 16px;
+    }
+
+    button {
+      padding: 12px 20px;
+      background: #00ff88;
+      border: none;
+      border-radius: 8px;
+      color: #0d1117;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #00cc6a;
+    }
+
+     .info-btn {
+      font-size: 26px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      color: #f0f6fc;
+      margin-left: 15px;
+    }
+
+
+
+    .container {
+      max-width: 900px;
+      margin: 40px auto;
+      padding: 20px;
+    }
+
+    .card {
+      background: #161b22;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 0 15px rgba(0, 255, 136, 0.2);
+    }
+
+    .card h2 {
+      margin-top: 0;
+      color: #00ff88;
+    }
+
+    .log {
+      margin-top: 20px;
+      background: #0d1117;
+      padding: 15px;
+      border-radius: 8px;
+      font-family: monospace;
+      color: #9be9a8;
+    }
+    .about-modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.8);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+    }
+
+    .about-content {
+      background: #161b22;
+      padding: 30px;
+      border-radius: 12px;
+      max-width: 600px;
+      text-align: center;
+      color: #f0f6fc;
+      box-shadow: 0 0 15px rgba(0, 255, 136, 0.3);
+    }
+
+    .about-content h2 {
+      margin-top: 0;
+      color: #00ff88;
+    }
+
+    .close-btn {
+      margin-top: 20px;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      background: #ff5555;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .close-btn:hover {
+      background: #cc4444;
+    }
+
+    
+
+
+
+
+  </style>
+</head>
+<body>
+  <body>
+
+
+
+  <header>
+    <img src="college.jpg" alt="Team Logo" 
+     style="width:60px; height:60px; border-radius:50%; margin-right:20px;">
+
+
+    
+    <div class="url-section">
+      <input type="text" placeholder="Order Token (eg.Ethereum,Bitcoin)">
+      <button>Proceed</button>
+    </div>
+    <button class="info-btn" onclick="openAbout()">☰</button>
+  </header>
+
+  
+
+
+  <div class="container">
+    <div class="card">
+      <h2>CyberTrustX</h2>
+      <p>Enter Your Token above</p>
+      
+      <div class="log">
+       <br>
+        ------------------------------<br>
+        No entries yet.
+      </div>
+    </div>
+  </div>
+
+
+<h2 style="text-align:center; color:#00ff88; margin-top:20px; text-decoration:underline; text-underline-offset:6px;">
+  Conversion Rates
+</h2>
+
+
+<img src="crypto.jpg" alt="crypto" 
+     style="width:60%; max-width:800px; border-radius:12px; margin:20px auto; display:block;">
+
+
+     
+<div style="text-align:center; margin:30px 0;">
+  <a href="dashboard.html">
+    <button style="
+      padding: 12px 25px;
+      background: #00ff88;
+      border: none;
+      border-radius: 8px;
+      color: #0d1117;
+      font-weight: bold;
+      cursor: pointer;
+      font-size:16px;
+      transition:0.3s;
+    " onmouseover="this.style.background='#00cc6a'" onmouseout="this.style.background='#00ff88'">
+      View Dashboard
+    </button>
+  </a>
+</div>
+
+
+
+
+
+  
+  <div class="about-modal" id="aboutModal">
+    <div class="about-content">
+      <h2>About This Site</h2>
+      <p>This platform hosts a home-grown Indian ecosystem-based cryptocurrency exchange, aligned with the vision of Atmanirbhar Bharat. Alongside, it also integrates advanced cybersecurity measures to promote awareness and safeguard the Indian audience in the digital space.</p>
+      <button class="close-btn" onclick="closeAbout()">Close</button>
+    </div>
+  </div>
+  
+
+   <script>
+    function openAbout() {
+      document.getElementById("aboutModal").style.display = "flex";
+    }
+
+    function closeAbout() {
+      document.getElementById("aboutModal").style.display = "none";
+    }
+  </script>
+
+</body>
+</html>
